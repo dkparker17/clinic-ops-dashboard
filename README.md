@@ -175,11 +175,9 @@ data/                         # generated DB (gitignored)
 
 I built this project with AI assistance, using **Claude Code** as a pair programmer. My role was to direct the work and verify it:
 
-- **I wrote the spec.** [`SPEC.md`](SPEC.md) defines the scenario, tables, reports and "done" criteria. [`CLAUDE.md`](CLAUDE.md) sets the rules: SQL lives in `.sql` files, data generation is deterministic, tests run after every step and there is one commit per step.
+- **I wrote the spec.** [`SPEC.md`](SPEC.md) defines the scenario, tables, reports and "done" criteria. I also set working rules for the AI: SQL lives in `.sql` files, data generation is deterministic, tests run after every step and there is one commit per step.
 - **I steered the design decisions** in plan mode before any code was written. Examples: plain SQL instead of an ORM; a seeded generator with built-in patterns (Monday no-shows, an underperforming clinic, a high-denial payer, a winter flu bump) so the reports find something real; A/R aging measured *as of* the selected end date; two side-by-side charts instead of a misleading dual-axis chart.
 - **I reviewed and checked the results by hand.** I queried the database directly to confirm the patterns showed up, and checked report numbers against independent queries. The tests do the same: each pinned number is recomputed from the raw tables with a simpler query, so a buggy report can't pin its own wrong answer.
-
-The session-by-session prompts are in [`PROMPTS.md`](PROMPTS.md).
 
 ## What I'd do next
 
