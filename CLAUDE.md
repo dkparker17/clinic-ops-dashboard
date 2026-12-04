@@ -26,6 +26,7 @@ data/                  # generated DB lives here (gitignored)
 - After each change, run `pytest -q`. Don't call a step done while tests are failing.
 - Keep it simple: no ORMs, no Docker, no auth. This is a showcase, not a product.
 - Commit at the end of each working step with a clear message.
+- Never add Co-Authored-By or other AI attribution lines to commit messages.
 
 ## Working with me
 I'm practicing AI-assisted development. Before a big change, give a short plan. Afterwards, explain in 2–3 sentences what you did and why, so I can talk about it in an interview.
