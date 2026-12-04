@@ -174,3 +174,13 @@ def test_clinic_filter_changes_results(db_path, name):
                  "03_denial_rate_by_payer": "claims", "04_ar_aging": "unpaid_claims",
                  "05_revenue_trend": "completed_visits"}[name]
     assert 0 < pearland[count_col].sum() < everyone[count_col].sum()
+
+
+# ------------------------------------------------------------- lookups
+def test_list_clinics(db_path):
+    from src.queries import list_clinics
+
+    df = list_clinics(db_path)
+    assert list(df["clinic_id"]) == [1, 2, 3, 4, 5, 6]
+    assert list(df["name"]) == ["Medical Center", "Katy", "The Woodlands",
+                                "Sugar Land", "Pearland", "Heights"]

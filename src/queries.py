@@ -54,3 +54,13 @@ def run_report(name: str,
         return pd.read_sql_query(load_sql(name), con, params=params)
     finally:
         con.close()
+
+
+def list_clinics(db_path: Path | str = DB_PATH) -> pd.DataFrame:
+    """Clinic ids and names (for filters), from reports/lookups/clinics.sql."""
+    sql = (REPORTS_DIR / "lookups" / "clinics.sql").read_text(encoding="utf-8")
+    con = sqlite3.connect(db_path)
+    try:
+        return pd.read_sql_query(sql, con)
+    finally:
+        con.close()
