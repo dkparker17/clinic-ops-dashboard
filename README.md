@@ -4,7 +4,7 @@
 
 `Python` · `SQL` · `SQLite` · `Streamlit` · `Plotly` · `pytest` · built with Claude Code
 
-🔗 **Live demo:** _coming soon_ <!-- TODO: add the Streamlit Community Cloud URL -->
+🔗 **Live demo:** [bayou-clinic-ops.streamlit.app](https://bayou-clinic-ops.streamlit.app/)
 
 ![Dashboard overview](docs/screenshots/overview.png)
 
@@ -181,7 +181,6 @@ I built this project with AI assistance, using **Claude Code** as a pair program
 
 ## What I'd do next
 
-- **Deploy** to Streamlit Community Cloud and add the live link above.
 - **Port to Postgres** to show the schema works on a server database (identity columns, real `DATE` types).
 - **Add a no-show risk score** using lead time + weekday + clinic, so front-desk staff can double-confirm high-risk bookings.
 - **Add drill-downs**: click a payer to see its denied claims, or a provider to see their weekly load.
