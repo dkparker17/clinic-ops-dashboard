@@ -71,15 +71,58 @@ def safe_ratio(num: float, den: float) -> float:
     return num / den if den else 0.0
 
 
+MARGIN_T = 40          # room for the chart title
+LEGEND_Y = -0.2        # target legend offset below the plot area (paper units)
+LEGEND_GAP_PX = (64, 80)  # ...but keep the gap within this many px: clears tick
+                          # labels + axis title without drifting on tall charts
+LEGEND_ROW = 36       # px reserved for the legend row itself
+
+
+def legend_text_color() -> str:
+    """Legend text that reads on the active Streamlit theme (light or dark)."""
+    try:
+        theme_type = st.context.theme.type
+    except Exception:  # no running app, e.g. plain imports in tests
+        theme_type = None
+    return "#e6e6e6" if theme_type == "dark" else INK_2
+
+
+def legend_layout(height: int) -> tuple[dict, int]:
+    """Legend below the chart, centered, on a transparent background.
+
+    Returns (legend settings, bottom margin in px). Streamlit's Plotly theme
+    replaces the paper color but never sets legend.bgcolor, which is why the
+    legend used to show as a white box in dark mode, so we set it explicitly.
+    The gap aims for y = -0.2 of the plot height, clamped to LEGEND_GAP_PX,
+    because paper units scale with chart height (0.2 of a tall chart is ~150px).
+    """
+    rough_plot_h = height - MARGIN_T - LEGEND_GAP_PX[0] - LEGEND_ROW
+    gap = round(min(max(-LEGEND_Y * rough_plot_h, LEGEND_GAP_PX[0]), LEGEND_GAP_PX[1]))
+    bottom = gap + LEGEND_ROW
+    plot_h = height - MARGIN_T - bottom  # exact, now that the margin is fixed
+    legend = dict(orientation="h", xanchor="center", x=0.5,
+                  yanchor="top", y=-gap / plot_h, title=None,
+                  traceorder="normal",  # stacked bars would otherwise list in reverse
+                  bgcolor="rgba(0,0,0,0)", borderwidth=0,
+                  font=dict(color=legend_text_color()))
+    return legend, bottom
+
+
 def style_fig(fig: go.Figure, height: int = 360, **layout) -> go.Figure:
-    """Shared look: system font, recessive grid, legend on top, tight margins."""
+    """Shared look: system font, recessive grid, legend below, tight margins.
+
+    Call after adding traces: the legend space is reserved only when the
+    figure will actually show a legend (more than one trace, or showlegend=True).
+    """
+    legend, bottom = legend_layout(height)
+    if not layout.get("showlegend", len(fig.data) > 1):
+        bottom = 8
     fig.update_layout(
         template="plotly_white",
         height=height,
         font=dict(family=FONT, size=13, color=INK),
-        margin=dict(l=8, r=16, t=40, b=8),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0,
-                    title=None, font=dict(color=INK_2)),
+        margin=dict(l=8, r=16, t=MARGIN_T, b=bottom),
+        legend=legend,
         hoverlabel=dict(font=dict(family=FONT)),
         plot_bgcolor="#ffffff",
         paper_bgcolor="#ffffff",
