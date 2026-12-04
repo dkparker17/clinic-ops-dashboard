@@ -1,0 +1,10 @@
+# Virtual environment
+.venv/
+
+# Generated database (rebuilt by scripts/build_db.py)
+data/*.db
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
